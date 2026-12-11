@@ -1,0 +1,101 @@
+SITE DO GRUPO LEGAL THEORY
+==========================
+
+O QUE HÁ NESTA PASTA
+
+  index.html     a página do site (estrutura)
+  conteudo.js    TODO o conteúdo: eventos, palestras, membros, contato
+  estilo.css     aparência: cores, letras, espaçamentos
+  site.js        funcionamento (não precisa ser alterado)
+  fontes/        arquivos das letras usadas no site
+  imagens/       ícone do site, folhetos dos eventos e fotos dos membros
+
+
+COMO VER O SITE NO SEU COMPUTADOR
+
+  Dê dois cliques em “index.html”. Ele abre no navegador.
+
+
+COMO ATUALIZAR O CONTEÚDO
+
+  Só é preciso mexer em “conteudo.js”. Abra o arquivo com o Bloco de
+  Notas (Windows) ou o Editor de Texto (Mac). As instruções estão no
+  início do arquivo e antes de cada parte.
+
+  - Novo evento: copie um bloco de evento, cole e troque os textos.
+    O site decide sozinho se o evento é “próximo” ou “realizado”,
+    comparando a data com o dia de hoje.
+  - Evento já aconteceu e a gravação saiu: preencha “linkGravacao”.
+  - Edição do Workshop Permanente: escreva em “serie” o nome com o
+    número da edição ("8º Workshop Permanente de..."); o título
+    específico da palestra vai em “titulo”.
+  - Evento com várias palestras: use o campo “programa”. Cada palestra
+    pode ter palestrante, data e vídeo próprios (há exemplos prontos
+    nos ciclos de 2023 e no seminário de agosto de 2025).
+  - Evento com mais de um vídeo ou mais de uma página de divulgação:
+    use os campos “gravacoes” e “links”.
+  - Evento de outro grupo ou instituição (seção “Parcerias”): mesma
+    lógica, na parte “EVENTOS EM PARCERIA” de “conteudo.js”. Escreva em
+    “organizacao” quem organiza o evento. Com data futura, ele aparece
+    em “Próximos eventos de parceiros”; depois da data, passa sozinho
+    para “Eventos realizados em parceria”.
+  - Ciclo com várias sessões (como o Rule of Law Forum): “data” é o
+    dia da primeira sessão e “dataFim” o da última; cada sessão vai na
+    lista “programa”, com a sua data. Enquanto o ciclo está em
+    andamento, o site destaca a próxima sessão e marca as realizadas.
+    Para uma sessão com dia ainda não definido, escreva só o ano e o
+    mês ("2026-12"); ao saber o dia, complete ("2026-12-15").
+  - Evento sem data conhecida: deixe “data” vazio (""); ele aparece
+    ao final da lista, no grupo “Data a confirmar”.
+  - Folheto de divulgação: coloque a imagem (JPG ou PNG) na pasta
+    “imagens” e escreva o nome do arquivo no campo “folheto”, por
+    exemplo "imagens/workshop-8.jpg". O site mostra uma miniatura ao
+    lado do evento; um clique amplia. Se o folheto estiver em PDF,
+    exporte-o antes como imagem.
+  - Data incompleta: use "2023-11" (só mês) ou "2023" (só ano).
+  - Publicações: a seção foi retirada do site. A lista anterior está
+    no arquivo “publicacoes-guardadas.txt”, entregue à parte; para a
+    seção voltar, basta copiar essa lista para a parte “PUBLICAÇÕES”
+    de “conteudo.js”.
+  - Nova palestra do professor Ronaldo: copie um bloco da parte
+    “PALESTRAS” e troque título, data e evento. O link do YouTube
+    (“link”) e a imagem do folder (“folheto”) são opcionais.
+    Uma página com mais informações (por exemplo, uma notícia no site
+    da FD-USP) vai em “linkInformacoes”. Quando o professor for o
+    organizador ou o mediador, e não o palestrante, escreva isso em
+    “palestrante” (há quatro exemplos prontos: os encontros sobre
+    Inteligência Artificial e Ensino Jurídico). Para vários vídeos na
+    mesma entrada, use “videos” no lugar de “link”, como explicado no
+    alto da parte “PALESTRAS”. Para um evento com mais de uma participação,
+    cada uma com título e vídeo próprios, use “programa” (exemplo
+    pronto: a X Jornada da ABRAFI). O site mostra as 8 mais recentes
+    e o botão “Ver todas”.
+  - Novo membro: mesma lógica, na parte “MEMBROS”. O endereço escrito
+    em “lattes” vira o botão “Currículo Lattes”.
+  - Foto de membro: coloque a imagem na pasta “imagens” e escreva o
+    nome do arquivo no campo “foto”, por exemplo "imagens/maria.jpg".
+    Prefira fotos quadradas, com até 400 x 400 pixels.
+
+  Depois de alterar, salve o arquivo e recarregue a página no navegador
+  para conferir. Com o site já publicado, é preciso também enviar o
+  arquivo alterado para a hospedagem.
+
+
+ANTES DE PUBLICAR
+
+  1. Em “conteudo.js”, procure as linhas que começam com
+     “// CONFERIR”: elas marcam dados obtidos em fontes públicas da
+     internet que ainda precisam ser confirmados pelo grupo.
+  2. Peça a cada integrante que revise o próprio resumo de currículo.
+  3. A faixa “Versão de demonstração” já foi retirada. Para exibi-la
+     de novo, mude “rascunho: false” para “rascunho: true” em
+     “conteudo.js”.
+  4. Se o nome do grupo mudar: altere “nome” em “conteudo.js” e também
+     as linhas <title> e “og:title” no início de “index.html”.
+
+
+COR DE DESTAQUE
+
+  No início de “estilo.css”, a linha “--destaque: #7a1f2b;” define o
+  vermelho-escuro usado no site inteiro. Trocar esse código de cor
+  muda todos os botões, títulos em itálico e links de uma vez.

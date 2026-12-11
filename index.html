@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legal Theory — Filosofia e Teoria Geral do Direito · FD-USP</title>
+  <meta name="description" content="Grupo de pesquisa em Filosofia e Teoria Geral do Direito da Faculdade de Direito da USP: eventos, gravações, palestras e membros.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Legal Theory — Filosofia e Teoria Geral do Direito · FD-USP">
+  <meta property="og:description" content="Eventos, gravações, palestras e membros do grupo de pesquisa em Filosofia e Teoria Geral do Direito da Faculdade de Direito da USP.">
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="imagens/icone.svg">
+  <link rel="preload" href="fontes/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <div class="faixa-rascunho" id="faixa-rascunho" hidden>
+    Versão de demonstração — conteúdo em revisão pelo grupo
+  </div>
+
+  <header class="topo" id="topo">
+    <div class="largura topo__linha">
+      <a class="marca" href="#inicio" aria-label="Legal Theory — início">
+        <span class="marca__nome"><span data-campo="nome-1">Legal</span> <em data-campo="nome-2">Theory</em></span>
+        <span class="marca__sub">FD-USP</span>
+      </a>
+
+      <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-botao__icone" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Seções do site">
+        <a href="#sobre">Sobre</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#parcerias">Parcerias</a>
+        <a href="#publicacoes" hidden>Publicações</a>
+        <a href="#palestras">Palestras</a>
+        <a href="#membros">Membros</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ABERTURA -->
+    <section class="abertura" id="inicio">
+      <div class="largura abertura__grade">
+        <div class="abertura__texto">
+          <p class="sobrelinha" id="abertura-descricao"></p>
+          <h1 class="abertura__titulo"><span data-campo="nome-1">Legal</span> <em data-campo="nome-2">Theory</em></h1>
+          <p class="abertura__lema" id="abertura-apresentacao"></p>
+          <div class="abertura__vinculo">
+            <img class="abertura__logo" id="abertura-logo" alt="" width="72" height="72" hidden>
+            <p class="abertura__instituicao" id="abertura-instituicao"></p>
+          </div>
+        </div>
+        <aside class="destaque" id="destaque" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="secao" id="sobre" aria-labelledby="t-sobre">
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">O grupo</p>
+          <h2 id="t-sobre">Sobre</h2>
+        </header>
+        <div class="secao__corpo prosa" id="sobre-texto"></div>
+      </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="secao" id="eventos" aria-labelledby="t-eventos">
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">Agenda e gravações</p>
+          <h2 id="t-eventos">Eventos</h2>
+        </header>
+        <div class="secao__corpo">
+          <h3 class="subtitulo">Próximos eventos</h3>
+          <div id="eventos-proximos"></div>
+
+          <h3 class="subtitulo subtitulo--espaco">Eventos realizados</h3>
+          <div id="eventos-realizados"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCERIAS -->
+    <section class="secao" id="parcerias" aria-labelledby="t-parcerias">
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">Outros grupos e instituições</p>
+          <h2 id="t-parcerias">Parcerias</h2>
+        </header>
+        <div class="secao__corpo">
+          <h3 class="subtitulo">Próximos eventos de parceiros</h3>
+          <div id="parcerias-proximos"></div>
+
+          <h3 class="subtitulo subtitulo--espaco">Eventos realizados em parceria</h3>
+          <div id="parcerias-realizados"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICAÇÕES (seção desativada: só aparece se houver obras em “conteudo.js”) -->
+    <section class="secao" id="publicacoes" aria-labelledby="t-publicacoes" hidden>
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">Livros, capítulos, artigos e traduções</p>
+          <h2 id="t-publicacoes">Principais Publicações</h2>
+        </header>
+        <div class="secao__corpo">
+          <div class="filtros" id="publicacoes-filtros"></div>
+          <ol class="obras" id="publicacoes-lista"></ol>
+          <div id="publicacoes-mais"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALESTRAS -->
+    <section class="secao" id="palestras" aria-labelledby="t-palestras">
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">Aulas, conferências e entrevistas</p>
+          <h2 id="t-palestras">Palestras</h2>
+        </header>
+        <div class="secao__corpo">
+          <p class="secao__nota">Palestras, aulas, conferências e entrevistas do professor Ronaldo Porto Macedo Júnior, coordenador do grupo, e encontros organizados e mediados por ele, com o registro em vídeo quando disponível.</p>
+          <ol class="obras" id="palestras-lista"></ol>
+          <div id="palestras-mais"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBROS -->
+    <section class="secao" id="membros" aria-labelledby="t-membros">
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">Quem somos</p>
+          <h2 id="t-membros">Membros</h2>
+        </header>
+        <div class="secao__corpo" id="membros-lista"></div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao secao--contato" id="contato" aria-labelledby="t-contato">
+      <div class="largura secao__grade">
+        <header class="secao__cabeca">
+          <p class="sobrelinha">Fale com o grupo</p>
+          <h2 id="t-contato">Contato</h2>
+        </header>
+        <div class="secao__corpo">
+          <p class="contato__chamada">Para propostas de interlocução, convites e informações sobre os eventos, escreva para:</p>
+          <p class="contato__email"><a id="contato-email" href="#"></a></p>
+          <dl class="contato__dados" id="contato-dados"></dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="largura rodape__linha">
+      <p><span id="rodape-nome"></span> · <span id="rodape-instituicao"></span></p>
+      <p><a href="#topo">Voltar ao topo ↑</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="aviso">Este site precisa de JavaScript para exibir os eventos, as palestras e os membros do grupo.</p>
+  </noscript>
+
+  <script src="conteudo.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
