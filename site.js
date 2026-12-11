@@ -1002,6 +1002,20 @@
     }
   })();
 
+  /* ---------- Voltar ao topo ----------------------------------------------- */
+
+  // O link do rodapé leva ao começo exato da página. O destino não pode ser o
+  // cabeçalho: como ele acompanha a rolagem, o navegador o considera já visível
+  // e a tela quase não se move.
+  (function () {
+    var link = document.getElementById("voltar-ao-topo");
+    if (!link) return;
+    link.addEventListener("click", function (evento) {
+      evento.preventDefault();
+      window.scrollTo(0, 0);
+    });
+  })();
+
   /* ---------- Menu (celular) e seção ativa --------------------------------- */
 
   (function () {
