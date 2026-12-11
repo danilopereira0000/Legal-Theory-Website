@@ -9,6 +9,19 @@ O QUE HÁ NESTA PASTA
   site.js        funcionamento (não precisa ser alterado)
   fontes/        arquivos das letras usadas no site
   imagens/       ícone do site, folhetos dos eventos e fotos dos membros
+  robots.txt     aviso aos buscadores (Google etc.) de que podem ler o site
+  sitemap.xml    mapa do site para os buscadores
+  .nojekyll      arquivo vazio, exigido pela hospedagem (não apagar)
+
+
+ONDE O SITE ESTÁ PUBLICADO
+
+  Endereço:     https://legaltheory.com.br (domínio registrado no
+                Registro.br, renovado uma vez por ano)
+  Hospedagem:   GitHub Pages, gratuita, a partir do repositório
+                github.com/danilopereira0000/Legal-Theory-Website
+  Atualização:  tudo o que é enviado ao repositório aparece no site
+                em um ou dois minutos.
 
 
 COMO VER O SITE NO SEU COMPUTADOR
@@ -78,7 +91,11 @@ COMO ATUALIZAR O CONTEÚDO
 
   Depois de alterar, salve o arquivo e recarregue a página no navegador
   para conferir. Com o site já publicado, é preciso também enviar o
-  arquivo alterado para a hospedagem.
+  arquivo alterado para o repositório no GitHub (veja “ONDE O SITE
+  ESTÁ PUBLICADO”, acima): na página do repositório, abra o arquivo,
+  clique no lápis, cole o novo conteúdo e confirme em “Commit changes”.
+  Imagens novas são enviadas pela opção “Add file” > “Upload files”,
+  dentro da pasta “imagens”.
 
 
 ANTES DE PUBLICAR
