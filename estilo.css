@@ -63,37 +63,10 @@
   --vao: 28px;
   --recuo-direito: calc(var(--coluna-folheto) + var(--vao));
 
+  /* O site usa sempre as cores claras, mesmo em aparelhos no modo escuro.
+     “only light” também pede ao navegador que não escureça a página por conta própria. */
   color-scheme: light;
-}
-
-/* Modo escuro: segue o aparelho do visitante. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --papel: #151310;
-    --superficie: #1e1b17;
-    --tinta: #efe9de;
-    --tinta-suave: #aba294;
-    --linha: #322d26;
-    --linha-forte: #4a4338;
-    --destaque: #e59aa3;
-    --destaque-forte: #f2b9c0;
-    --destaque-suave: #35191d;
-    --sobre-destaque: #1a0c0f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --papel: #151310;
-  --superficie: #1e1b17;
-  --tinta: #efe9de;
-  --tinta-suave: #aba294;
-  --linha: #322d26;
-  --linha-forte: #4a4338;
-  --destaque: #e59aa3;
-  --destaque-forte: #f2b9c0;
-  --destaque-suave: #35191d;
-  --sobre-destaque: #1a0c0f;
-  color-scheme: dark;
+  color-scheme: only light;
 }
 
 /* ---------- Base ---------------------------------------------------------- */
