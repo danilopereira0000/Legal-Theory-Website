@@ -12,6 +12,11 @@ O QUE HÁ NESTA PASTA
   robots.txt     aviso aos buscadores (Google etc.) de que podem ler o site
   sitemap.xml    mapa do site para os buscadores
   .nojekyll      arquivo vazio, exigido pela hospedagem (não apagar)
+  CNAME          criado pelo GitHub, guarda o endereço legaltheory.com.br
+                 (só existe no repositório; não apagar)
+  googleee1e0afd451aef9f.html
+                 prova para o Google de que o site é do grupo (não apagar,
+                 senão o grupo perde o acesso ao Google Search Console)
 
 
 ONDE O SITE ESTÁ PUBLICADO
