@@ -15,7 +15,9 @@
   <meta name="theme-color" content="#faf7f2">
   <link rel="icon" type="image/svg+xml" href="imagens/icone.svg">
   <link rel="preload" href="fontes/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="estilo.css">
+  <!-- O “?v=…” faz o navegador buscar a versão nova do arquivo, em vez de usar a que
+       ele guardou. Ao alterar “estilo.css” ou “site.js”, aumente o número (aqui e no fim da página). -->
+  <link rel="stylesheet" href="estilo.css?v=27">
 </head>
 <body>
 
@@ -181,7 +183,7 @@
     <p class="aviso">Este site precisa de JavaScript para exibir os eventos, as palestras e os membros do grupo.</p>
   </noscript>
 
-  <script src="conteudo.js"></script>
-  <script src="site.js"></script>
+  <script src="conteudo.js?v=27"></script>
+  <script src="site.js?v=27"></script>
 </body>
 </html>
