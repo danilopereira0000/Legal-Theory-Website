@@ -413,6 +413,10 @@ body::before {
 }
 .botao svg { width: 14px; height: 14px; flex: none; }
 
+/* Botão “Ver detalhes”: só aparece no celular (as regras estão no fim deste arquivo).
+   No computador ele fica oculto e os detalhes de cada item aparecem sempre. */
+.alternar { display: none; }
+
 .etiqueta {
   display: inline-block;
   padding: 2px 8px;
@@ -957,6 +961,72 @@ body::before {
 
   .prosa p { font-size: 1.1875rem; }
   .subtitulo--espaco { margin-top: 48px; }
+}
+
+/* ---------- Celular: página enxuta ---------------------------------------- */
+/* No celular, cada evento, palestra e membro aparece resumido (data, título e
+   nomes). O botão “Ver detalhes” abre o restante no próprio lugar. Nada disto
+   vale para o computador nem para a impressão. */
+@media screen and (max-width: 720px) {
+  .secao { padding-block: 44px; }
+  .secao__grade { gap: 24px; }
+  .subtitulo--espaco { margin-top: 40px; }
+  .ano-grupo__titulo { padding-top: 22px; font-size: 1.375rem; }
+  .ver-todos { margin-top: 22px; }
+
+  .alternar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 -10px;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    color: var(--destaque);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .alternar svg { width: 12px; height: 12px; flex: none; transition: transform 0.15s ease; }
+  .alternar[aria-expanded="true"] { margin-bottom: 0; }
+  .alternar[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  .evento:not(.aberto) .evento__detalhes,
+  .evento:not(.aberto) > .evento__folhetos,
+  .obra:not(.aberto) .obra__detalhes,
+  .obra:not(.aberto) > .evento__folhetos,
+  .membro:not(.aberto) .membro__detalhes { display: none; }
+
+  /* Itens mais compactos */
+  .evento,
+  .evento--realizado { padding-block: 18px; gap: 6px; }
+  .evento__folhetos { margin-top: 10px; }
+  .evento__titulo,
+  .evento--realizado .evento__titulo { margin-top: 4px; font-size: 1.25rem; line-height: 1.25; }
+  .evento__participantes { margin-top: 4px; font-size: 1.0625rem; }
+
+  .obra { padding-block: 18px; gap: 4px; }
+  .obra__ano {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .obra__titulo { font-size: 1.25rem; }
+  .obra__autores { margin-top: 4px; font-size: 1.0625rem; }
+  .obra__referencia { font-size: 1rem; line-height: 1.4; }
+
+  .membros-grupo + .membros-grupo { margin-top: 36px; }
+  .membro { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding-block: 16px; }
+  .membro__foto,
+  .membro__iniciais,
+  .membro--destaque .membro__foto,
+  .membro--destaque .membro__iniciais { width: 56px; height: 56px; font-size: 1.25rem; }
+  .membro__nome,
+  .membro--destaque .membro__nome { font-size: 1.25rem; }
+  .membro__vinculo { margin-top: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -34,6 +34,18 @@ COMO VER O SITE NO SEU COMPUTADOR
   Dê dois cliques em “index.html”. Ele abre no navegador.
 
 
+COMO O SITE APARECE NO CELULAR
+
+  No celular a página é mais enxuta, para não exigir tanta rolagem:
+  cada evento, palestra e membro aparece resumido (data, título e
+  nomes), e o botão “Ver detalhes” (ou “Ver perfil”) abre o restante
+  no próprio lugar. As listas também começam mais curtas — quatro
+  itens — e o botão “Ver todos” mostra os demais. O conteúdo é o
+  mesmo do computador; nada precisa ser cadastrado duas vezes.
+  Os próximos eventos do grupo já aparecem abertos.
+  As cores são sempre as claras, mesmo em aparelhos no modo escuro.
+
+
 COMO ATUALIZAR O CONTEÚDO
 
   Só é preciso mexer em “conteudo.js”. Abra o arquivo com o Bloco de

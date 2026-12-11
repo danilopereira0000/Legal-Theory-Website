@@ -25,6 +25,16 @@
   var grupo = dados.grupo;
   var MAXIMO_REALIZADOS = 20;
 
+  // No celular, as listas começam mais curtas (o botão “Ver todos” mostra o restante)
+  // e cada item aparece resumido, com um botão “Ver detalhes”.
+  var MAXIMO_REALIZADOS_CELULAR = 4;
+  var MAXIMO_PUBLICACOES_CELULAR = 4;
+  var MAXIMO_PALESTRAS_CELULAR = 4;
+  var telaDeCelular = Boolean(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
+  function limiteInicial(noComputador, noCelular) {
+    return telaDeCelular ? noCelular : noComputador;
+  }
+
   /* ---------- Utilitários -------------------------------------------------- */
 
   function el(tag, classe, texto) {
@@ -56,8 +66,38 @@
 
   var ICONES = {
     tocar: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>',
-    sair: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>'
+    sair: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>',
+    seta: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>'
   };
+
+  // Botão “Ver detalhes”, usado só no celular. Ele abre e fecha as “partes”
+  // (descrição, botões, folhetos…) do item em que está. No computador o botão
+  // fica oculto e as partes aparecem sempre — a regra está no “estilo.css”.
+  var numeroDeDetalhes = 0;
+  function alternador(item, partes, rotuloAbrir, rotuloFechar, comecaAberto) {
+    var b = el("button", "alternar");
+    b.type = "button";
+    var rotulo = el("span");
+    b.appendChild(rotulo);
+    b.insertAdjacentHTML("beforeend", ICONES.seta);
+    var ids = [];
+    partes.forEach(function (parte) {
+      if (!parte) return;
+      numeroDeDetalhes += 1;
+      parte.id = "detalhes-" + numeroDeDetalhes;
+      ids.push(parte.id);
+    });
+    b.setAttribute("aria-controls", ids.join(" "));
+    function aplicar(aberto) {
+      if (aberto) item.classList.add("aberto");
+      else item.classList.remove("aberto");
+      b.setAttribute("aria-expanded", aberto ? "true" : "false");
+      rotulo.textContent = aberto ? rotuloFechar : rotuloAbrir;
+    }
+    b.addEventListener("click", function () { aplicar(!item.classList.contains("aberto")); });
+    aplicar(Boolean(comecaAberto));
+    return b;
+  }
 
   function botao(rotulo, href, opcoes) {
     opcoes = opcoes || {};
@@ -410,30 +450,51 @@
     return figura;
   }
 
-  function comFolhetos(artigo, e) {
-    var folhetos = folhetosDoEvento(e);
-    if (!folhetos) return;
-    artigo.classList.add("evento--com-folheto");
-    artigo.appendChild(folhetos);
-  }
-
   function linhaMeta(partes) {
     return partes.map(texto).filter(Boolean).join(" · ");
   }
 
   // Parte comum aos dois tipos de cartão: organização, descrição, palestras e botões.
-  function complementos(corpo, e, futuro) {
+  // Tudo fica em um bloco de “detalhes”, que no celular só aparece quando o
+  // visitante toca em “Ver detalhes”. “antes” é um trecho opcional que abre o bloco.
+  function complementos(e, futuro, antes) {
+    var detalhes = el("div", "evento__detalhes");
+    if (antes) detalhes.appendChild(antes);
     if (texto(e.organizacao)) {
       var org = el("p", "evento__meta evento__organizacao");
       org.appendChild(el("span", "", "Organização: "));
       org.appendChild(document.createTextNode(texto(e.organizacao)));
-      corpo.appendChild(org);
+      detalhes.appendChild(org);
     }
-    if (texto(e.descricao)) corpo.appendChild(el("p", "evento__descricao", texto(e.descricao)));
+    if (texto(e.descricao)) detalhes.appendChild(el("p", "evento__descricao", texto(e.descricao)));
     var programa = programaDoEvento(e, futuro);
-    if (programa) corpo.appendChild(programa);
+    if (programa) detalhes.appendChild(programa);
     var acoes = acoesDoEvento(e, futuro);
-    if (acoes) corpo.appendChild(acoes);
+    if (acoes) detalhes.appendChild(acoes);
+    return detalhes.children.length ? detalhes : null;
+  }
+
+  // Quantas gravações o evento tem (botões do evento e das palestras do programa).
+  function quantasGravacoes(e) {
+    return gravacoesDoEvento(e).length +
+      lista(e.programa).filter(function (p) { return endereco(p && p.linkGravacao); }).length;
+  }
+
+  // Conclui o cartão: botão “Ver detalhes” (só no celular), detalhes e folhetos.
+  function concluirCartao(artigo, corpo, e, detalhes, comecaAberto) {
+    var folhetos = folhetosDoEvento(e);
+    if (detalhes || folhetos) {
+      var gravacoes = quantasGravacoes(e);
+      var rotulo = gravacoes > 1 ? "Ver detalhes e gravações"
+        : gravacoes === 1 ? "Ver detalhes e gravação" : "Ver detalhes";
+      corpo.appendChild(alternador(artigo, [detalhes, folhetos], rotulo, "Ocultar detalhes", comecaAberto));
+    }
+    if (detalhes) corpo.appendChild(detalhes);
+    artigo.appendChild(corpo);
+    if (folhetos) {
+      artigo.classList.add("evento--com-folheto");
+      artigo.appendChild(folhetos);
+    }
   }
 
   // Em um ciclo com várias sessões datadas que já começou, devolve a próxima
@@ -447,7 +508,8 @@
     return futuras[0] || null;
   }
 
-  function cartaoProximo(ev) {
+  // “comecaAberto”: no celular, o cartão já aparece com os detalhes à mostra.
+  function cartaoProximo(ev, comecaAberto) {
     var e = ev.dados;
     var artigo = el("article", "evento");
 
@@ -475,9 +537,7 @@
     corpo.appendChild(el("h4", "evento__titulo", texto(e.titulo)));
     if (texto(e.participantes)) corpo.appendChild(el("p", "evento__participantes", texto(e.participantes)));
     corpo.appendChild(el("p", "evento__meta", linhaMeta([quandoPorExtenso(ev), e.horario, e.local])));
-    complementos(corpo, e, true);
-    artigo.appendChild(corpo);
-    comFolhetos(artigo, e);
+    concluirCartao(artigo, corpo, e, complementos(e, true), comecaAberto);
     return artigo;
   }
 
@@ -492,10 +552,8 @@
     corpo.appendChild(el("h4", "evento__titulo", texto(e.titulo)));
     if (texto(e.participantes)) corpo.appendChild(el("p", "evento__participantes", texto(e.participantes)));
     var meta = linhaMeta([e.formato, e.horario, e.local]);
-    if (meta) corpo.appendChild(el("p", "evento__meta", meta));
-    complementos(corpo, e, false);
-    artigo.appendChild(corpo);
-    comFolhetos(artigo, e);
+    concluirCartao(artigo, corpo, e,
+      complementos(e, false, meta ? el("p", "evento__meta", meta) : null), false);
     return artigo;
   }
 
@@ -507,7 +565,9 @@
     if (!areaProximos || !areaRealizados) return;
 
     if (agenda.proximos.length) {
-      agenda.proximos.forEach(function (ev) { areaProximos.appendChild(cartaoProximo(ev)); });
+      agenda.proximos.forEach(function (ev) {
+        areaProximos.appendChild(cartaoProximo(ev, textos.proximosAbertos));
+      });
     } else {
       areaProximos.appendChild(el("p", "vazio", textos.semProximos));
     }
@@ -540,10 +600,12 @@
         areaRealizados.appendChild(mais);
       }
     }
-    mostrarRealizados(MAXIMO_REALIZADOS);
+    mostrarRealizados(limiteInicial(MAXIMO_REALIZADOS, MAXIMO_REALIZADOS_CELULAR));
   }
 
   montarAgenda(doGrupo, { proximos: "eventos-proximos", realizados: "eventos-realizados" }, {
+    // Os próximos eventos do grupo já aparecem com os detalhes abertos no celular.
+    proximosAbertos: true,
     semProximos: "Não há eventos agendados no momento. As próximas datas serão divulgadas aqui.",
     semRealizados: "Os eventos realizados pelo grupo aparecerão aqui, com as gravações disponíveis.",
     todos: "eventos realizados"
@@ -625,7 +687,8 @@
   var obrasAbertas = false;
 
   // Item de lista usado em “Publicações” e em “Palestras”.
-  function itemDeLista(ano, titulo, autores, etiqueta, referencia, descricao, acao, folhetos, programa) {
+  // “rotuloDosDetalhes” é o texto do botão que, no celular, abre os detalhes do item.
+  function itemDeLista(ano, titulo, autores, etiqueta, referencia, descricao, acao, folhetos, programa, rotuloDosDetalhes) {
     var li = el("li", "obra");
     li.appendChild(el("p", "obra__ano", ano ? String(ano) : ""));
     var corpo = el("div", "obra__corpo");
@@ -635,15 +698,23 @@
     if (texto(etiqueta)) ref.appendChild(el("span", "etiqueta", texto(etiqueta)));
     if (texto(referencia)) ref.appendChild(document.createTextNode(texto(referencia)));
     if (ref.childNodes.length) corpo.appendChild(ref);
-    if (texto(descricao)) corpo.appendChild(el("p", "obra__descricao", texto(descricao)));
-    if (programa) corpo.appendChild(programa);
+    // Descrição, programa e botões formam os “detalhes” do item.
+    var detalhes = el("div", "obra__detalhes");
+    if (texto(descricao)) detalhes.appendChild(el("p", "obra__descricao", texto(descricao)));
+    if (programa) detalhes.appendChild(programa);
     // “acao” pode ser um botão ou uma lista de botões.
     var botoes = (Array.isArray(acao) ? acao : [acao]).filter(Boolean);
     if (botoes.length) {
       var acoes = el("div", "acoes");
       botoes.forEach(function (b) { acoes.appendChild(b); });
-      corpo.appendChild(acoes);
+      detalhes.appendChild(acoes);
     }
+    if (!detalhes.children.length) detalhes = null;
+    if (detalhes || folhetos) {
+      corpo.appendChild(alternador(li, [detalhes, folhetos],
+        texto(rotuloDosDetalhes) || "Ver detalhes", "Ocultar detalhes", false));
+    }
+    if (detalhes) corpo.appendChild(detalhes);
     li.appendChild(corpo);
     if (folhetos) {
       li.classList.add("obra--com-folheto");
@@ -672,7 +743,7 @@
         : "As publicações do grupo aparecerão aqui."));
       return;
     }
-    var limite = obrasAbertas ? 0 : MAXIMO_PUBLICACOES;
+    var limite = obrasAbertas ? 0 : limiteInicial(MAXIMO_PUBLICACOES, MAXIMO_PUBLICACOES_CELULAR);
     (limite ? visiveis.slice(0, limite) : visiveis).forEach(function (item) {
       var o = item.dados;
       var link = endereco(o.link);
@@ -787,10 +858,12 @@
         var acao = !link ? []
           : video ? [botao(texto(p.textoDoLink) || "Assistir", link, { contorno: true, icone: "tocar", iconeAntes: true })]
           : [botao(texto(p.textoDoLink) || "Mais informações", link, { contorno: true, icone: "sair" })];
+        var videos = link && video ? 1 : 0;
         // “videos” reúne várias gravações na mesma entrada, um botão para cada.
         lista(p.videos).forEach(function (v, n) {
           var endVideo = endereco(v && v.link);
           if (!endVideo) return;
+          videos += 1;
           acao.push(botao(texto(v.rotulo) || "Vídeo " + (n + 1), endVideo, { contorno: true, icone: "tocar", iconeAntes: true }));
         });
         // “linkInformacoes” e “links”: páginas sobre a palestra (notícia, divulgação), como nos eventos.
@@ -801,13 +874,14 @@
         var quando = [item.dia, texto(p.evento)].filter(Boolean).join(" · ");
         // “programa” discrimina as participações de um mesmo evento, como nos eventos do grupo.
         area.appendChild(itemDeLista(item.ano, p.titulo, p.palestrante, "", quando, p.descricao, acao,
-          p.folheto ? folhetosDoEvento(p) : null, programaDoEvento(p)));
+          p.folheto ? folhetosDoEvento(p) : null, programaDoEvento(p),
+          videos > 1 ? "Ver detalhes e vídeos" : videos === 1 ? "Ver detalhes e vídeo" : "Ver detalhes"));
       });
       if (limite && palestras.length > limite && areaMais) {
         botaoVerTodos(areaMais, "Ver todas as " + palestras.length + " palestras", function () { mostrar(0); });
       }
     }
-    mostrar(MAXIMO_PALESTRAS);
+    mostrar(limiteInicial(MAXIMO_PALESTRAS, MAXIMO_PALESTRAS_CELULAR));
   })();
 
   /* ---------- Membros ------------------------------------------------------ */
@@ -864,7 +938,9 @@
         var corpo = el("div", "membro__corpo");
         corpo.appendChild(el("h4", "membro__nome", texto(m.nome)));
         if (texto(m.vinculo)) corpo.appendChild(el("p", "membro__vinculo", texto(m.vinculo)));
-        if (texto(m.resumo)) corpo.appendChild(el("p", "membro__resumo", texto(m.resumo)));
+        // Resumo e links formam o “perfil”, que no celular abre com um toque.
+        var perfil = el("div", "membro__detalhes");
+        if (texto(m.resumo)) perfil.appendChild(el("p", "membro__resumo", texto(m.resumo)));
 
         var links = el("div", "membro__links");
         var lattes = endereco(m.lattes);
@@ -879,7 +955,11 @@
           a2.href = "mailto:" + email;
           links.appendChild(a2);
         }
-        if (links.children.length) corpo.appendChild(links);
+        if (links.children.length) perfil.appendChild(links);
+        if (perfil.children.length) {
+          corpo.appendChild(alternador(cartao, [perfil], "Ver perfil", "Ocultar perfil", false));
+          corpo.appendChild(perfil);
+        }
 
         cartao.appendChild(corpo);
         grade.appendChild(cartao);
